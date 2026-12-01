@@ -411,6 +411,51 @@
 # so. spec/cli-v1.md also says `sharing on` on a node that already shares
 # is `invalid` (exit 5). Uninstall still accepts the 36ce382 unit. No
 # frozen contract, wire, schema or control command changed.
+# Pin ed38cd99 (2026-12-01): engine pin moved to tokscale-core
+# ed38cd9922bbeb2cf2adf4277623e308ef55929b (the merge of its PR 99; engine
+# PRs 94 to 99 since d7a14751). Against d7a14751 the engine changed
+# UPSTREAM.md, src/lib.rs, src/message_cache.rs, src/scanner.rs,
+# src/source_context.rs, src/pricing/aliases.rs, src/pricing/lookup.rs,
+# src/sessions/antigravity.rs, src/sessions/antigravity_cli.rs,
+# src/sessions/copilot_desktop.rs and src/sessions/mod.rs, and added
+# src/sessions/copilot_session_state.rs: a new Copilot source (event files
+# below <home>/.copilot/session-state, symlinks not followed, a separate
+# scan list, Copilot parser version 5 to 6), and RESOLVER_CONTRACT_VERSION
+# 5 to 6 in src/source_context.rs (the constant and its comment only), which
+# changes the engine's remote-source fingerprint: every approved remote scope
+# is re-approved once. The engine's Cargo.toml, Cargo.lock and
+# src/clients.rs are byte-identical, so the lock gained no package and the
+# CLIENTS table is unchanged. This crate's ownerInputsSha256 does not depend
+# on the engine (D1) and its goldens did not change. Changed on purpose: the
+# 40-hex pin and the provenance paragraph in spec/source-v1.md (the
+# Windows-facts line citations of src/scanner.rs, src/lib.rs,
+# src/message_cache.rs and src/source_context.rs moved with the engine, each
+# re-checked as the same source line in both revisions), the lock baseline
+# fixture (the tokscale-core source line only), engineSha in both D1
+# fixtures, default-roots.json (every src/scanner.rs and src/source_context.rs
+# citation moved with the engine, same source line in both revisions, and one
+# extra root added, copilot .copilot/session-state, src/scanner.rs:1817-1818,
+# which bypasses admits_scan_root like .copilot/data.db) and
+# environment-keys.json (engineSha, and the three src/source_context.rs
+# citations 237, 242, 246 moved by 3; DIRECT_SOURCE_ENV_KEYS at
+# src/scanner.rs:18-26 and the four src/message_cache.rs lines 124, 133,
+# 138, 139 sit before every engine change). SEC-R4 for this pin is recorded
+# as met in spec/source-v1.md: the engine's three-platform CI on its whole
+# suite for each of PRs 94 to 99; fresh-context verifiers on PRs 94, 95, 96
+# and 99; a read-only security review of the complete src/ delta
+# d7a14751..11c8d0ac (every hunk) that found no new network, process,
+# environment, FFI or file-write use and reported three findings introduced
+# in that delta (a negative output count, an unfiltered duration, symlinks
+# followed in the new Copilot discovery), all fixed in PR 99 with the
+# resolver contract bump; PR 99's own delta was written to those findings
+# and checked by a fresh verifier, not by a second security review. Known and
+# left open: the Desktop lane still follows a symlinked events.jsonl inside
+# a real session directory (metadata only); the symlink check and the later
+# open are separate calls; no size or line-length limit on event files; a
+# quadratic pass in the shutdown-delta code for an event with many model
+# keys. The digests below were re-derived with sha256 for the four changed
+# files.
+#
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
 5aa0a099c95a6f006475fe35d59e4119f0415688a4ae6f04832060a28527c68a  spec/cli-v1.md
@@ -423,7 +468,7 @@ f2c1c9300b27ab7607fad510baf5380b6d4e050e483a422a3046d19b76be8de6  spec/report-ca
 d42f2711c5e7f8d820af9e95691ce0ab926564af95f7e442997dad3d879290cc  spec/security-v1.md
 8bd3a8912d07101bd3be546c9b7b74e7288a1013a7190ea1e76de5e80a313202  spec/state-store-v1.md
 3e97171eda23b646b27ed21a26dffe9cb3a285636a558fc96e9b202076b3eb53  spec/v1.md
-6b3c5acbf1cb0ff947aa02b89a8aefae8f6d3f16b45a66fc4258734aa26fd0d1  spec/source-v1.md
+aaf47739cfff7d17aec363a2c92e242a89b33607c6585ac9cf8ee7673203a691  spec/source-v1.md
 259310762783dc22d2a7d44f56c4a563ae3a018adfb7362a82775dcb8027aac6  spec/agent-v1.md
 ff21cbcfdd6aedfb68ac1b3cfda056663203f2c7f08fd05a856dc5dbe5e4c25a  src/cache.rs
 8b0add8d4fde2253edebdddd448d381559d63ff630f0e9d2f9faad8d9625567f  src/canonical.rs
@@ -438,7 +483,7 @@ ae49173b3522596aacf7c767ad3ef7959d2333167f18293fd404aadfc3467981  tests/fixtures
 fbafa7ed3a76229676c94fb2709ee1e68ff17f9b139a1cc0ac3944af987fe725  tests/fixtures/v1/report/graph.json
 d323ed6e422d0b2f2d9a53980630c960c7379beeb67ab130b858945b167d3678  tests/fixtures/v1/report/hourly.json
 1b19e6980a40a4c4baf68edec8a219810fbebd33514e4799c18a6e8100e50aed  tests/fixtures/v1/report/models.json
-5726ec1f6304ee9bd59fbf261809305d4286992e252919fbdfa781bc9cdee1a4  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
+83974a2a8a7206a49b92a6985d1f8279eb018bafcf0ddede194d816d940fc96f  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
 f8326f22b3df9d37df1ec1eea8dd6b4a160de6022b3a226a35bb618c4345f4e0  tests/fixtures/v1/runtime/storage/state-golden.json
 2c954878055be61bca2aa8ab1800ae44970499df97f36b800c851f90e84b14a7  tests/fixtures/v1/security/consent.json
 a58bdd593173195fa9042f6c0e4065a11d553fcc88d4ae79bfc1a5e31f16692e  tests/fixtures/v1/security/control_mac.hex
@@ -452,7 +497,7 @@ cd289e2421e745c59b5798ffc29fcecb02836444f77e816794d62e6f4a2a688e  tests/fixtures
 94653acee749d3612203b35dc400df8d7c4a93272af47f2cdeb10d2f6e14cb00  tests/fixtures/v1/security/state_transitions.json
 cbd942c4fd168b5d78fbfc469acd06cb62f77c026fcbc256285c6c7d9680fdd1  tests/fixtures/v1/security/uninstall.json
 212a6d74e16ee8b4a5f92414d0894fb9334eb40041ed9cc0b78c5962391cbf77  tests/fixtures/v1/source/codex-duration-timing.jsonl
-d58f655abc9df7dea4772f874c2e52e61a8c2ba4220fed4127fa8c389e827da7  tests/fixtures/v1/source/default-roots.json
-4ffba5415b336f7d267d9dfcab425aacc54953d89fcdf9f814a68c6b37fd93cb  tests/fixtures/v1/source/environment-keys.json
+b9a67de70726c2e8a0e6e0574cb22e2688835bbf3f3bf774b307593aa389e977  tests/fixtures/v1/source/default-roots.json
+681bca569b2268670d0d543899a0b714cafc14c12325c3e6abe21642e3d30476  tests/fixtures/v1/source/environment-keys.json
 a584f0562d3fbe16d266bc4877754f6a2ba0f945089a6c63065efd3fa945d2be  tests/report_cache_v1.rs
 03725933a8fb9f03cc888d583c146f9341645a7a8a4b1dca672f86d812afbc00  tests/security_contract_v1.rs
