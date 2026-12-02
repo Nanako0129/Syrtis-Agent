@@ -421,12 +421,13 @@
 # src/sessions/copilot_session_state.rs: a new Copilot source (event files
 # below <home>/.copilot/session-state, symlinks not followed, a separate
 # scan list, Copilot parser version 5 to 6), and RESOLVER_CONTRACT_VERSION
-# 5 to 6 in src/source_context.rs (the constant and its comment only), which
-# changes the engine's remote-source fingerprint: every approved remote scope
-# is re-approved once. The engine's Cargo.toml, Cargo.lock and
-# src/clients.rs are byte-identical, so the lock gained no package and the
-# CLIENTS table is unchanged. This crate's ownerInputsSha256 does not depend
-# on the engine (D1) and its goldens did not change. Changed on purpose: the
+# 5 to 6 in src/source_context.rs (the constant, its comment and a test
+# golden), which changes the engine's own remote-source fingerprint. The
+# engine's Cargo.toml, Cargo.lock and src/clients.rs are byte-identical, so
+# the lock gained no package and the CLIENTS table is unchanged. By D1, this
+# crate binds consent to ownerInputsSha256 (owner inputs only, goldens
+# unchanged) and recomputes the engine fingerprint per scan, so existing
+# approved scopes stay valid without re-approval. Changed on purpose: the
 # 40-hex pin and the provenance paragraph in spec/source-v1.md (the
 # Windows-facts line citations of src/scanner.rs, src/lib.rs,
 # src/message_cache.rs and src/source_context.rs moved with the engine, each
@@ -472,7 +473,7 @@ f2c1c9300b27ab7607fad510baf5380b6d4e050e483a422a3046d19b76be8de6  spec/report-ca
 d42f2711c5e7f8d820af9e95691ce0ab926564af95f7e442997dad3d879290cc  spec/security-v1.md
 8bd3a8912d07101bd3be546c9b7b74e7288a1013a7190ea1e76de5e80a313202  spec/state-store-v1.md
 3e97171eda23b646b27ed21a26dffe9cb3a285636a558fc96e9b202076b3eb53  spec/v1.md
-aaf47739cfff7d17aec363a2c92e242a89b33607c6585ac9cf8ee7673203a691  spec/source-v1.md
+60390ef42a90da193488426380ce563f84ed231b59da9276c942346690f54f36  spec/source-v1.md
 259310762783dc22d2a7d44f56c4a563ae3a018adfb7362a82775dcb8027aac6  spec/agent-v1.md
 ff21cbcfdd6aedfb68ac1b3cfda056663203f2c7f08fd05a856dc5dbe5e4c25a  src/cache.rs
 8b0add8d4fde2253edebdddd448d381559d63ff630f0e9d2f9faad8d9625567f  src/canonical.rs
