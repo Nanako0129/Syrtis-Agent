@@ -456,6 +456,10 @@
 # keys. The digests below were re-derived with sha256 for the four changed
 # files.
 #
+# Release 0.1.1 (2026-12-02): the package version moved 0.1.0 to 0.1.1 in
+# Cargo.toml and Cargo.lock; the lock baseline fixture carries the syrtis-agent
+# entry, so its digest is re-derived. Nothing else listed here changed.
+#
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
 5aa0a099c95a6f006475fe35d59e4119f0415688a4ae6f04832060a28527c68a  spec/cli-v1.md
@@ -483,7 +487,7 @@ ae49173b3522596aacf7c767ad3ef7959d2333167f18293fd404aadfc3467981  tests/fixtures
 fbafa7ed3a76229676c94fb2709ee1e68ff17f9b139a1cc0ac3944af987fe725  tests/fixtures/v1/report/graph.json
 d323ed6e422d0b2f2d9a53980630c960c7379beeb67ab130b858945b167d3678  tests/fixtures/v1/report/hourly.json
 1b19e6980a40a4c4baf68edec8a219810fbebd33514e4799c18a6e8100e50aed  tests/fixtures/v1/report/models.json
-83974a2a8a7206a49b92a6985d1f8279eb018bafcf0ddede194d816d940fc96f  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
+da4aec43abf40988e26f73fd0fb69c2e327c4d8ab3f72637e308902f720e234a  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
 f8326f22b3df9d37df1ec1eea8dd6b4a160de6022b3a226a35bb618c4345f4e0  tests/fixtures/v1/runtime/storage/state-golden.json
 2c954878055be61bca2aa8ab1800ae44970499df97f36b800c851f90e84b14a7  tests/fixtures/v1/security/consent.json
 a58bdd593173195fa9042f6c0e4065a11d553fcc88d4ae79bfc1a5e31f16692e  tests/fixtures/v1/security/control_mac.hex
