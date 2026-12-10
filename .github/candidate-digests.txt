@@ -461,6 +461,37 @@
 # Cargo.toml and Cargo.lock; the lock baseline fixture carries the syrtis-agent
 # entry, so its digest is re-derived. Nothing else listed here changed.
 #
+# Pin 3a293a98 (2026-12-10): engine pin moved to tokscale-core
+# 3a293a988cb653d1eee399a37223a3629dcc989d (the merge of its PR 104; engine
+# PRs 100, 102, 103 and 104 since ed38cd99). Against ed38cd99 the engine
+# changed UPSTREAM.md, src/lib.rs, src/message_cache.rs, src/pricing/lookup.rs
+# and src/pricing/mod.rs only: skipping post-rename sync_all on non-retaining
+# shards (PR 100), streaming ModelUsageAggregator in get_model_report_inner
+# (PR 102), clean Claude cache namespace release, lazy ClaudeCheckpoint
+# decoding and Arc-shared RETAINED_SHARD_MEMO without mutex across I/O
+# (PR 103), and StreamingScanPolicy pre-filtering, day cache, pricing lookup
+# and cache_only memoization, single-pass parse_opencode_sqlite and stack 4 KiB
+# sample buffer (PR 104). The engine's Cargo.toml, Cargo.lock, src/clients.rs,
+# src/scanner.rs, src/source_context.rs, src/paths.rs and src/sessions/* are
+# byte-identical to ed38cd99, so the lock gained no package, CLIENTS,
+# ScannerSettings, RESOLVER_CONTRACT_VERSION (6), all D1 roots and the
+# environment key set are unchanged, and RemotePricingSnapshot::from_cache_root
+# (src/pricing/mod.rs:68) is byte-identical and strictly isolated from
+# CACHE_ONLY_PRICING_MEMO and custom-pricing.json.
+# aggregate_remote_usage_from_source_v1 calls
+# scan_messages_streaming_with_context with modified_after None, forwarding
+# StreamingScanPolicy::full(). Changed on purpose: the 40-hex pin, provenance
+# paragraph and shifted line citations in spec/source-v1.md (src/lib.rs
+# 4735-4756 / 4739 / 4758-4783 / 4967; src/message_cache.rs 1737 and 5519),
+# the lock baseline fixture (the tokscale-core source line only), engineSha in
+# both D1 fixtures, and the four shifted src/message_cache.rs citations in
+# environment-keys.json (124->145, 133->154, 138->159, 139->160). SEC-R4 for
+# this pin is recorded as met in spec/source-v1.md (engine PRs 100, 102, 103
+# and 104 checks plus a read-only security review of the full 5-file src/ delta
+# ed38cd99..3a293a98 finding 0 P0 / 0 P1 / 0 P2, zero new unsafe or crates,
+# one P3 line-citation drift fixed here, and two accepted P4 notes). The
+# digests below were re-derived with sha256 for the four changed files.
+#
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
 5aa0a099c95a6f006475fe35d59e4119f0415688a4ae6f04832060a28527c68a  spec/cli-v1.md
@@ -473,7 +504,7 @@ f2c1c9300b27ab7607fad510baf5380b6d4e050e483a422a3046d19b76be8de6  spec/report-ca
 d42f2711c5e7f8d820af9e95691ce0ab926564af95f7e442997dad3d879290cc  spec/security-v1.md
 8bd3a8912d07101bd3be546c9b7b74e7288a1013a7190ea1e76de5e80a313202  spec/state-store-v1.md
 3e97171eda23b646b27ed21a26dffe9cb3a285636a558fc96e9b202076b3eb53  spec/v1.md
-60390ef42a90da193488426380ce563f84ed231b59da9276c942346690f54f36  spec/source-v1.md
+baba57b1348420a99bef41315858fdd5fff56c9cccd6a74b233ce33c051bd482  spec/source-v1.md
 259310762783dc22d2a7d44f56c4a563ae3a018adfb7362a82775dcb8027aac6  spec/agent-v1.md
 ff21cbcfdd6aedfb68ac1b3cfda056663203f2c7f08fd05a856dc5dbe5e4c25a  src/cache.rs
 8b0add8d4fde2253edebdddd448d381559d63ff630f0e9d2f9faad8d9625567f  src/canonical.rs
@@ -488,7 +519,7 @@ ae49173b3522596aacf7c767ad3ef7959d2333167f18293fd404aadfc3467981  tests/fixtures
 fbafa7ed3a76229676c94fb2709ee1e68ff17f9b139a1cc0ac3944af987fe725  tests/fixtures/v1/report/graph.json
 d323ed6e422d0b2f2d9a53980630c960c7379beeb67ab130b858945b167d3678  tests/fixtures/v1/report/hourly.json
 1b19e6980a40a4c4baf68edec8a219810fbebd33514e4799c18a6e8100e50aed  tests/fixtures/v1/report/models.json
-da4aec43abf40988e26f73fd0fb69c2e327c4d8ab3f72637e308902f720e234a  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
+2bf83e1a0bcb754d240836cff2aea375244c546494da4ad63d89a3ca5ad561b5  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
 f8326f22b3df9d37df1ec1eea8dd6b4a160de6022b3a226a35bb618c4345f4e0  tests/fixtures/v1/runtime/storage/state-golden.json
 2c954878055be61bca2aa8ab1800ae44970499df97f36b800c851f90e84b14a7  tests/fixtures/v1/security/consent.json
 a58bdd593173195fa9042f6c0e4065a11d553fcc88d4ae79bfc1a5e31f16692e  tests/fixtures/v1/security/control_mac.hex
@@ -502,7 +533,7 @@ cd289e2421e745c59b5798ffc29fcecb02836444f77e816794d62e6f4a2a688e  tests/fixtures
 94653acee749d3612203b35dc400df8d7c4a93272af47f2cdeb10d2f6e14cb00  tests/fixtures/v1/security/state_transitions.json
 cbd942c4fd168b5d78fbfc469acd06cb62f77c026fcbc256285c6c7d9680fdd1  tests/fixtures/v1/security/uninstall.json
 212a6d74e16ee8b4a5f92414d0894fb9334eb40041ed9cc0b78c5962391cbf77  tests/fixtures/v1/source/codex-duration-timing.jsonl
-b9a67de70726c2e8a0e6e0574cb22e2688835bbf3f3bf774b307593aa389e977  tests/fixtures/v1/source/default-roots.json
-681bca569b2268670d0d543899a0b714cafc14c12325c3e6abe21642e3d30476  tests/fixtures/v1/source/environment-keys.json
+46337e6f8fa335ae52a61edf9ba5e973b0c459607ee4de1f57183c0c411eacc4  tests/fixtures/v1/source/default-roots.json
+dd5c76340dba3d615ce9d83bd5fdd44f145c0f77eac8466ef058c1812b0cfa88  tests/fixtures/v1/source/environment-keys.json
 a584f0562d3fbe16d266bc4877754f6a2ba0f945089a6c63065efd3fa945d2be  tests/report_cache_v1.rs
 03725933a8fb9f03cc888d583c146f9341645a7a8a4b1dca672f86d812afbc00  tests/security_contract_v1.rs
