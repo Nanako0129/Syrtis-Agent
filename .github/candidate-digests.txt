@@ -492,6 +492,48 @@
 # one P3 line-citation drift fixed here, and two accepted P4 notes). The
 # digests below were re-derived with sha256 for the four changed files.
 #
+# Pin e4d3f990 (2026-12-13): engine pin moved to tokscale-core
+# e4d3f9903048ace37dce60ba9f2788b8c10d6d82 (the merge of its PR 108; engine
+# PRs 106, 107 and 108 since 3a293a98, 8 commits / 3 first-parent merges).
+# Against 3a293a98 the engine changed src/lib.rs, src/message_cache.rs,
+# src/sessions/claudecode.rs and src/sessions/codex.rs only: zero-clone
+# cache-hit replay via SourceMessageCache::take_clean with a duplicate-path
+# guard, O(1) SkipByteSeq deserialization with lazy ClaudeCheckpointLoad::Skip,
+# and on-demand load_claude_checkpoint_from_disk (PR 106); zero-DOM Codex JSONL
+# parsing visitors, Claude byte pre-filters and in-place parsing, and shrinking
+# oversized line buffers back to 64 KiB after lines exceeding 1 MiB (PR 107);
+# and the single-pass change-checked local tail scan API,
+# scan_messages_streaming_from_scan_result, and
+# SourceMessageCache::load_for_sources_from_root (PR 108). The engine's
+# Cargo.toml, Cargo.lock, src/clients.rs, src/scanner.rs,
+# src/source_context.rs, src/paths.rs and src/pricing/* are byte-identical to
+# 3a293a98, so the lock gained no package, CLIENTS, ScannerSettings,
+# RESOLVER_CONTRACT_VERSION (6), all 90 D1 root citations and all 30
+# environment-keys.json citations (including src/message_cache.rs:145, 154,
+# 159, 160) are unchanged, and RemotePricingSnapshot::from_cache_root
+# (src/pricing/mod.rs:68) is byte-identical.
+# aggregate_remote_usage_from_source_v1 (src/lib.rs:507) calls
+# scan_messages_streaming_with_context (src/lib.rs:540-547, modified_after None
+# at :544), forwarding StreamingScanPolicy::full() through
+# scan_messages_streaming_with_context_and_policy (src/lib.rs:4809-4834) to
+# scan_messages_streaming_inner (src/lib.rs:5056) and
+# scan_messages_streaming_from_scan_result (src/lib.rs:5095), preserving
+# context.source_cache_dir() isolation via SourceMessageCache::open_from_root
+# (src/message_cache.rs:1737) and load_for_sources_from_root
+# (src/message_cache.rs:1917, cache_root_is_resolved = true at :1924). Changed
+# on purpose: the 40-hex pin, provenance paragraph and shifted line citations
+# in spec/source-v1.md (src/lib.rs 4786-4807 / 4790 / 4809-4834 / 5056 / 5095;
+# src/message_cache.rs 1737, 1806-1845, 1917 / 1924 and 5652), the lock
+# baseline fixture (the tokscale-core source line only), and engineSha in both
+# D1 fixtures. SEC-R4 for this pin is recorded as met in spec/source-v1.md
+# (engine PRs 106, 107 and 108 checks plus a read-only security review of the
+# full 4-file src/ delta 3a293a98..e4d3f990 finding 0 P0 / 0 P1 / 0 P2, zero new
+# unsafe or crates, one P3 line-citation drift fixed here, and two accepted P4
+# notes: load_claude_checkpoint_from_disk read-only shared-lock note under
+# SEC-SPLIT-03 and the four unchanged Copilot session-state carry-forward
+# items). The digests below were re-derived with sha256 for the four changed
+# files.
+#
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
 5aa0a099c95a6f006475fe35d59e4119f0415688a4ae6f04832060a28527c68a  spec/cli-v1.md
@@ -504,7 +546,7 @@ f2c1c9300b27ab7607fad510baf5380b6d4e050e483a422a3046d19b76be8de6  spec/report-ca
 d42f2711c5e7f8d820af9e95691ce0ab926564af95f7e442997dad3d879290cc  spec/security-v1.md
 8bd3a8912d07101bd3be546c9b7b74e7288a1013a7190ea1e76de5e80a313202  spec/state-store-v1.md
 3e97171eda23b646b27ed21a26dffe9cb3a285636a558fc96e9b202076b3eb53  spec/v1.md
-baba57b1348420a99bef41315858fdd5fff56c9cccd6a74b233ce33c051bd482  spec/source-v1.md
+e1ee0dadff974fc033b070e70bd5832e10787cde66cd5221014d07a6e898cae6  spec/source-v1.md
 259310762783dc22d2a7d44f56c4a563ae3a018adfb7362a82775dcb8027aac6  spec/agent-v1.md
 ff21cbcfdd6aedfb68ac1b3cfda056663203f2c7f08fd05a856dc5dbe5e4c25a  src/cache.rs
 8b0add8d4fde2253edebdddd448d381559d63ff630f0e9d2f9faad8d9625567f  src/canonical.rs
@@ -519,7 +561,7 @@ ae49173b3522596aacf7c767ad3ef7959d2333167f18293fd404aadfc3467981  tests/fixtures
 fbafa7ed3a76229676c94fb2709ee1e68ff17f9b139a1cc0ac3944af987fe725  tests/fixtures/v1/report/graph.json
 d323ed6e422d0b2f2d9a53980630c960c7379beeb67ab130b858945b167d3678  tests/fixtures/v1/report/hourly.json
 1b19e6980a40a4c4baf68edec8a219810fbebd33514e4799c18a6e8100e50aed  tests/fixtures/v1/report/models.json
-2bf83e1a0bcb754d240836cff2aea375244c546494da4ad63d89a3ca5ad561b5  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
+12e2231ec9958e75c103c2f6ce5f02283b9bf70f0097f55abc08b04947a09ecd  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
 f8326f22b3df9d37df1ec1eea8dd6b4a160de6022b3a226a35bb618c4345f4e0  tests/fixtures/v1/runtime/storage/state-golden.json
 2c954878055be61bca2aa8ab1800ae44970499df97f36b800c851f90e84b14a7  tests/fixtures/v1/security/consent.json
 a58bdd593173195fa9042f6c0e4065a11d553fcc88d4ae79bfc1a5e31f16692e  tests/fixtures/v1/security/control_mac.hex
@@ -533,7 +575,7 @@ cd289e2421e745c59b5798ffc29fcecb02836444f77e816794d62e6f4a2a688e  tests/fixtures
 94653acee749d3612203b35dc400df8d7c4a93272af47f2cdeb10d2f6e14cb00  tests/fixtures/v1/security/state_transitions.json
 cbd942c4fd168b5d78fbfc469acd06cb62f77c026fcbc256285c6c7d9680fdd1  tests/fixtures/v1/security/uninstall.json
 212a6d74e16ee8b4a5f92414d0894fb9334eb40041ed9cc0b78c5962391cbf77  tests/fixtures/v1/source/codex-duration-timing.jsonl
-46337e6f8fa335ae52a61edf9ba5e973b0c459607ee4de1f57183c0c411eacc4  tests/fixtures/v1/source/default-roots.json
-dd5c76340dba3d615ce9d83bd5fdd44f145c0f77eac8466ef058c1812b0cfa88  tests/fixtures/v1/source/environment-keys.json
+f60199a3a6a59c3b5368f7e5cd97105874502b995e96b5a8b00fa8fdeac9b1ec  tests/fixtures/v1/source/default-roots.json
+b0c98a1602a605ceaef5f705a1fba69943ab6106c30314dedc8752ab628e8cc0  tests/fixtures/v1/source/environment-keys.json
 a584f0562d3fbe16d266bc4877754f6a2ba0f945089a6c63065efd3fa945d2be  tests/report_cache_v1.rs
 03725933a8fb9f03cc888d583c146f9341645a7a8a4b1dca672f86d812afbc00  tests/security_contract_v1.rs
