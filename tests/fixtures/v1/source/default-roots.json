@@ -2,7 +2,7 @@
   "bases": {
     "codexRoot": "home/.codex (CODEX_HOME fallback)",
     "configDir": "the owner's config dir",
-    "dataDir": "the XDG data root: the owner's data dir, or the separate XDG data root when the agent is given one (XDG_DATA_HOME substitute, src/source_context.rs:479,529); XdgData clients resolve below it (src/source_context.rs:843)",
+    "dataDir": "the XDG data root: the owner's data dir, or the separate XDG data root when the agent is given one (XDG_DATA_HOME substitute, src/source_context.rs:483,533); XdgData clients resolve below it (src/source_context.rs:849)",
     "grokRoot": "home/.grok (GROK_HOME fallback)",
     "hermesRoot": "home/.hermes (HERMES_HOME fallback)",
     "home": "the owner's home"
@@ -353,54 +353,75 @@
       "var": null
     }
   ],
-  "derivedFrom": "tokscale-core CLIENTS (src/clients.rs) and the hard-coded extra roots of scan_all_clients_resolved_inner (src/scanner.rs:1443-1838) and its helpers; remote contexts resolve env-var roots to home/<fallbackRelative> (src/source_context.rs:1200); a remote scan admits roots below home, config dir, data dir, the XDG data root, the source cache and the settings paths (admits_scan_root, src/source_context.rs:760-789)",
-  "engineSha": "1f1048f406fb0499f2d718140b66ac6b6811e35f",
+  "derivedFrom": "tokscale-core CLIENTS (src/clients.rs) and the hard-coded extra roots of scan_all_clients_resolved_inner (src/scanner.rs:1507-1920) and its helpers; remote contexts resolve env-var roots to home/<fallbackRelative> (src/source_context.rs:1206); a remote scan admits roots below home, config dir, data dir, the XDG data root, the source cache and the settings paths (admits_scan_root, src/source_context.rs:766-795)",
+  "engineSha": "a8b300229637d223c4f93a591fb9f560b1a5cfdf",
   "extraRoots": [
     {
       "base": "home",
       "client": "kimi",
       "relative": ".kimi-code/sessions",
-      "source": "src/scanner.rs:1513,1517"
+      "source": "src/scanner.rs:1578,1582"
     },
     {
       "base": "home",
       "client": "kimi",
       "note": "macOS; suffix src/scanner.rs:944",
       "relative": "Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home/sessions",
-      "source": "src/scanner.rs:978"
+      "source": "src/scanner.rs:1042"
+    },
+    {
+      "base": "home",
+      "client": "antigravity-cli",
+      "note": "macOS; Orca isolated sessions (<session>/conversations/*.db), symlinks not followed, src/scanner.rs:1008-1033",
+      "relative": "Library/Application Support/orca/agy-sessions",
+      "source": "src/scanner.rs:984,1590-1605"
+    },
+    {
+      "base": "home",
+      "client": "antigravity-cli",
+      "note": "Windows; Orca isolated sessions (<session>/conversations/*.db), symlinks not followed, src/scanner.rs:1008-1033",
+      "relative": "AppData/Roaming/orca/agy-sessions",
+      "source": "src/scanner.rs:990,1590-1605"
+    },
+    {
+      "base": "configDir",
+      "client": "antigravity-cli",
+      "note": "Windows (APPDATA = configDir on remote); Orca isolated sessions (<session>/conversations/*.db), symlinks not followed, src/scanner.rs:1008-1033",
+      "relative": "orca/agy-sessions",
+      "source": "src/scanner.rs:994,1590-1605"
     },
     {
       "base": "grokRoot",
       "client": "grok",
-      "note": "also derived from each found sessions/ ancestor, src/scanner.rs:1089",
+      "note": "also derived from each found sessions/ ancestor, src/scanner.rs:1153",
       "relative": "logs/unified.jsonl",
-      "source": "src/scanner.rs:1076"
+      "source": "src/scanner.rs:1140"
     },
     {
       "base": "home",
       "client": "kiro",
       "note": "macOS",
       "relative": "Library/Application Support/Kiro/User/globalStorage/kiro.kiroagent",
-      "source": "src/scanner.rs:1536"
+      "source": "src/scanner.rs:1618"
     },
     {
       "base": "home",
       "client": "kiro",
       "note": "macOS",
       "relative": "Library/Application Support/kiro/User/globalStorage/kiro.kiroagent",
-      "source": "src/scanner.rs:1537"
+      "source": "src/scanner.rs:1619"
     },
     {
       "base": "home",
       "client": "kiro",
       "relative": ".kiro/sessions",
-      "source": "src/scanner.rs:1545"
+      "source": "src/scanner.rs:1627"
     },
     {
       "base": "home",
       "client": "claude",
       "relative": ".claude/transcripts",
-      "source": "src/scanner.rs:1560"
+      "source": "src/scanner.rs:1642"
     },
     {
       "base": "home",
@@ -420,84 +441,84 @@
       "client": "opencode",
       "note": "database discovery; bypasses admits_scan_root",
       "relative": "opencode",
-      "source": "src/scanner.rs:1584"
+      "source": "src/scanner.rs:1666"
     },
     {
       "base": "codexRoot",
       "client": "codex",
       "relative": "sessions",
-      "source": "src/scanner.rs:1603"
+      "source": "src/scanner.rs:1685"
     },
     {
       "base": "home",
       "client": "codex",
       "relative": ".codex/archived_sessions",
-      "source": "src/source_context.rs:582"
+      "source": "src/source_context.rs:588"
     },
     {
       "base": "home",
       "client": "codex",
-      "note": "headless root; codex/ below it, src/scanner.rs:1614",
+      "note": "headless root; codex/ below it, src/scanner.rs:1696",
       "relative": ".config/tokscale/headless",
-      "source": "src/scanner.rs:1407"
+      "source": "src/scanner.rs:1471"
     },
     {
       "base": "home",
       "client": "codex",
-      "note": "headless root; codex/ below it, src/scanner.rs:1614",
+      "note": "headless root; codex/ below it, src/scanner.rs:1696",
       "relative": "Library/Application Support/tokscale/headless",
-      "source": "src/scanner.rs:1408"
+      "source": "src/scanner.rs:1472"
     },
     {
       "base": "home",
       "client": "openclaw",
       "relative": ".clawdbot/agents",
-      "source": "src/scanner.rs:1623"
+      "source": "src/scanner.rs:1705"
     },
     {
       "base": "home",
       "client": "openclaw",
       "relative": ".moltbot/agents",
-      "source": "src/scanner.rs:1624"
+      "source": "src/scanner.rs:1706"
     },
     {
       "base": "home",
       "client": "openclaw",
       "relative": ".moldbot/agents",
-      "source": "src/scanner.rs:1625"
+      "source": "src/scanner.rs:1707"
     },
     {
       "base": "dataDir",
       "client": "synthetic",
       "note": "bypasses admits_scan_root",
       "relative": "octofriend/sqlite.db",
-      "source": "src/scanner.rs:1631"
+      "source": "src/scanner.rs:1713"
     },
     {
       "base": "home",
       "client": "vscode-tasks",
-      "note": "roocode, kilocode, cline; extensions src/scanner.rs:1001-1003",
+      "note": "roocode, kilocode, cline; extensions src/scanner.rs:1065-1067",
       "relative": "Library/Application Support/Code/User/globalStorage/<extension>/tasks",
-      "source": "src/scanner.rs:1020"
+      "source": "src/scanner.rs:1084"
     },
     {
       "base": "home",
       "client": "vscode-tasks",
       "relative": "AppData/Roaming/Code/User/globalStorage/<extension>/tasks",
-      "source": "src/scanner.rs:1023"
+      "source": "src/scanner.rs:1087"
     },
     {
       "base": "home",
       "client": "vscode-tasks",
       "relative": ".vscode-server/data/User/globalStorage/<extension>/tasks",
-      "source": "src/scanner.rs:1024"
+      "source": "src/scanner.rs:1088"
     },
     {
       "base": "hermesRoot",
       "client": "hermes",
       "note": "bypasses admits_scan_root",
       "relative": "state.db",
-      "source": "src/scanner.rs:1670"
+      "source": "src/scanner.rs:1752"
     },
     {
       "base": "hermesRoot",
@@ -511,102 +532,102 @@
       "client": "hermes",
       "note": "bypasses admits_scan_root",
       "relative": "AppData/Local/hermes",
-      "source": "src/scanner.rs:1666"
+      "source": "src/scanner.rs:1748"
     },
     {
       "base": "home",
       "client": "goose",
       "note": "bypasses admits_scan_root",
       "relative": "Library/Application Support/goose/sessions/sessions.db",
-      "source": "src/scanner.rs:1706"
+      "source": "src/scanner.rs:1788"
     },
     {
       "base": "home",
       "client": "goose",
       "note": "bypasses admits_scan_root",
       "relative": "Library/Application Support/Block/goose/sessions/sessions.db",
-      "source": "src/scanner.rs:1707"
+      "source": "src/scanner.rs:1789"
     },
     {
       "base": "home",
       "client": "goose",
       "note": "bypasses admits_scan_root",
       "relative": ".local/share/Block/goose/sessions/sessions.db",
-      "source": "src/scanner.rs:1708"
+      "source": "src/scanner.rs:1790"
     },
     {
       "base": "home",
       "client": "goose",
       "note": "bypasses admits_scan_root",
       "relative": "AppData/Roaming/Block/goose/data/sessions/sessions.db",
-      "source": "src/scanner.rs:1053"
+      "source": "src/scanner.rs:1117"
     },
     {
       "base": "home",
       "client": "zed",
       "note": "macOS; bypasses admits_scan_root",
       "relative": "Library/Application Support/Zed/threads/threads.db",
-      "source": "src/scanner.rs:1718"
+      "source": "src/scanner.rs:1800"
     },
     {
       "base": "home",
       "client": "zed",
       "note": "bypasses admits_scan_root",
       "relative": "AppData/Local/Zed/threads/threads.db",
-      "source": "src/scanner.rs:1720"
+      "source": "src/scanner.rs:1802"
     },
     {
       "base": "dataDir",
       "client": "crush",
-      "note": "entry data_dir is file content; admitted only below an approved root, the XDG data root included, src/scanner.rs:1738",
+      "note": "entry data_dir is file content; admitted only below an approved root, the XDG data root included, src/scanner.rs:1820",
       "relative": "crush/projects.json",
-      "source": "src/scanner.rs:1734"
+      "source": "src/scanner.rs:1816"
     },
     {
       "base": "home",
       "client": "kiro",
       "note": "bypasses admits_scan_root",
       "relative": ".local/share/kiro-cli/data.sqlite3",
-      "source": "src/scanner.rs:1746"
+      "source": "src/scanner.rs:1828"
     },
     {
       "base": "home",
       "client": "kiro",
       "note": "bypasses admits_scan_root",
       "relative": "Library/Application Support/kiro-cli/data.sqlite3",
-      "source": "src/scanner.rs:1747"
+      "source": "src/scanner.rs:1829"
     },
     {
       "base": "home",
       "client": "codebuff",
       "relative": ".config/manicode/projects",
-      "source": "src/scanner.rs:1771"
+      "source": "src/scanner.rs:1853"
     },
     {
       "base": "home",
       "client": "codebuff",
       "relative": ".config/manicode-dev/projects",
-      "source": "src/scanner.rs:1771"
+      "source": "src/scanner.rs:1853"
     },
     {
       "base": "home",
       "client": "codebuff",
       "relative": ".config/manicode-staging/projects",
-      "source": "src/scanner.rs:1771"
+      "source": "src/scanner.rs:1853"
     },
     {
       "base": "home",
       "client": "copilot",
       "note": "bypasses admits_scan_root",
       "relative": ".copilot/data.db",
-      "source": "src/scanner.rs:1813"
+      "source": "src/scanner.rs:1895"
     },
     {
       "base": "home",
       "client": "copilot",
       "note": "bypasses admits_scan_root; event files <id>/events.jsonl and flat <id>.jsonl, symlinks not followed, src/scanner.rs:262-286",
       "relative": ".copilot/session-state",
-      "source": "src/scanner.rs:1817-1818"
+      "source": "src/scanner.rs:1899-1900"
     }
   ]
 }

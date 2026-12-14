@@ -12,7 +12,7 @@ serde_json = { version = "=1.0.151", default-features = false, features = ["std"
 hmac = { version = "=0.12.1", default-features = false }
 sha2 = { version = "=0.10.9", default-features = false }
 unicode-normalization = { version = "=0.1.25", default-features = false, features = ["std"] }
-tokscale-core = { git = "https://github.com/Nanako0129/tokscale-core", rev = "1f1048f406fb0499f2d718140b66ac6b6811e35f" }
+tokscale-core = { git = "https://github.com/Nanako0129/tokscale-core", rev = "a8b300229637d223c4f93a591fb9f560b1a5cfdf" }
 
 [target.'cfg(unix)'.dependencies]
 libc = { version = "=0.2.189", default-features = false }
