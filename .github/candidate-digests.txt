@@ -561,6 +561,33 @@
 # one P3 WAL read-only wording clarification on line 87 fixed here). The
 # digests below were re-derived with sha256 for the four changed files.
 #
+# Pin a8b30022 (2026-12-14): engine pin moved to tokscale-core
+# a8b300229637d223c4f93a591fb9f560b1a5cfdf (the merge of its PR 109; 4 commits
+# / 1 first-parent merge since 1f1048f4). Against 1f1048f4 the engine changed
+# src/scanner.rs, src/source_context.rs, and tests/remote_source_report.rs
+# only: adds Orca isolated Antigravity CLI session discovery
+# (orca_agy_sessions_base_roots at src/scanner.rs:981-1002 and
+# discover_orca_agy_conversation_dirs at :1008-1033, wired into
+# scan_all_clients_resolved_inner at :1590-1605 under ClientId::AntigravityCli
+# gated by admits_scan_root and exclusions.excludes, without following symlinks
+# at sessions root, session dir, or conversations/ levels) and bumps
+# RESOLVER_CONTRACT_VERSION from 6 to 7 (src/source_context.rs:238) with
+# three-platform CI confirmation of all v7 goldens. Every other engine file
+# (Cargo.toml, Cargo.lock, src/lib.rs, src/message_cache.rs, src/clients.rs,
+# src/paths.rs, src/pricing/*, and all src/sessions/*) is byte-identical to
+# 1f1048f4, so the lock gained no package, and CLIENTS, ScannerSettings, and
+# RemotePricingSnapshot::from_cache_root (src/pricing/mod.rs:68) are unchanged.
+# Changed on purpose: the 40-hex pin, provenance paragraph, and remapped
+# src/scanner.rs / src/source_context.rs citations in spec/source-v1.md; the
+# lock baseline fixture (tokscale-core source line only); engineSha, 3 new
+# antigravity-cli Orca extraRoots, and remapped citations in default-roots.json;
+# and engineSha plus 3 shifted citations in environment-keys.json. SEC-R4 for
+# this pin is recorded as met in spec/source-v1.md (engine PR 109 three-platform
+# CI + fresh-context verifier + read-only security review of full src/ delta
+# 1f1048f4..a8b30022 finding 0 P0 / 0 P1 / 0 P2 / 0 P3, zero new unsafe or
+# crates). The digests below were re-derived with sha256 for the four changed
+# files.
+#
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
 5aa0a099c95a6f006475fe35d59e4119f0415688a4ae6f04832060a28527c68a  spec/cli-v1.md
@@ -573,7 +600,7 @@ f2c1c9300b27ab7607fad510baf5380b6d4e050e483a422a3046d19b76be8de6  spec/report-ca
 d42f2711c5e7f8d820af9e95691ce0ab926564af95f7e442997dad3d879290cc  spec/security-v1.md
 8bd3a8912d07101bd3be546c9b7b74e7288a1013a7190ea1e76de5e80a313202  spec/state-store-v1.md
 3e97171eda23b646b27ed21a26dffe9cb3a285636a558fc96e9b202076b3eb53  spec/v1.md
-16b95a911045d89bd3ea416bde80470f3b4f553fa32283babf4e50642a0f75c4  spec/source-v1.md
+ba24e0a80bd8c9bd0f60b572dc3e55b36bee4af9e76e2bc8da2dc224d9957b57  spec/source-v1.md
 259310762783dc22d2a7d44f56c4a563ae3a018adfb7362a82775dcb8027aac6  spec/agent-v1.md
 ff21cbcfdd6aedfb68ac1b3cfda056663203f2c7f08fd05a856dc5dbe5e4c25a  src/cache.rs
 8b0add8d4fde2253edebdddd448d381559d63ff630f0e9d2f9faad8d9625567f  src/canonical.rs
@@ -588,7 +615,7 @@ ae49173b3522596aacf7c767ad3ef7959d2333167f18293fd404aadfc3467981  tests/fixtures
 fbafa7ed3a76229676c94fb2709ee1e68ff17f9b139a1cc0ac3944af987fe725  tests/fixtures/v1/report/graph.json
 d323ed6e422d0b2f2d9a53980630c960c7379beeb67ab130b858945b167d3678  tests/fixtures/v1/report/hourly.json
 1b19e6980a40a4c4baf68edec8a219810fbebd33514e4799c18a6e8100e50aed  tests/fixtures/v1/report/models.json
-0b4f2bf6d705f61469733332a8ccd17d0418af077c519f02701ce69a91dca7c3  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
+e6300d937d71b375c5a640bcee5b58f5236c76972bfa8469b62125df556de59e  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
 f8326f22b3df9d37df1ec1eea8dd6b4a160de6022b3a226a35bb618c4345f4e0  tests/fixtures/v1/runtime/storage/state-golden.json
 2c954878055be61bca2aa8ab1800ae44970499df97f36b800c851f90e84b14a7  tests/fixtures/v1/security/consent.json
 a58bdd593173195fa9042f6c0e4065a11d553fcc88d4ae79bfc1a5e31f16692e  tests/fixtures/v1/security/control_mac.hex
@@ -602,7 +629,7 @@ cd289e2421e745c59b5798ffc29fcecb02836444f77e816794d62e6f4a2a688e  tests/fixtures
 94653acee749d3612203b35dc400df8d7c4a93272af47f2cdeb10d2f6e14cb00  tests/fixtures/v1/security/state_transitions.json
 cbd942c4fd168b5d78fbfc469acd06cb62f77c026fcbc256285c6c7d9680fdd1  tests/fixtures/v1/security/uninstall.json
 212a6d74e16ee8b4a5f92414d0894fb9334eb40041ed9cc0b78c5962391cbf77  tests/fixtures/v1/source/codex-duration-timing.jsonl
-1ce9d7d138626a226c03617f868b96cab9a48bbee66ef4e7909229997505600a  tests/fixtures/v1/source/default-roots.json
-6efebd9fd09bb5ec0809e7e42e890f8e0bd0133de8d840d301bbcd493b67f183  tests/fixtures/v1/source/environment-keys.json
+74daeb2d696f1bc728f51e5b5d716407ae2ea86d7905d6161de9587416c90632  tests/fixtures/v1/source/default-roots.json
+e8ff0e74e11ff800536b85933b9681d71bfffc700fa17cfd4ad24b93e9bda3fb  tests/fixtures/v1/source/environment-keys.json
 a584f0562d3fbe16d266bc4877754f6a2ba0f945089a6c63065efd3fa945d2be  tests/report_cache_v1.rs
 03725933a8fb9f03cc888d583c146f9341645a7a8a4b1dca672f86d812afbc00  tests/security_contract_v1.rs
