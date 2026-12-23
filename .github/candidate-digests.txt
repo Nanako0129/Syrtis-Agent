@@ -600,8 +600,18 @@
 # default-roots.json and environment-keys.json. No scan root, environment key,
 # resolver contract version or wire type changed. SEC-R4: security review of
 # a8b30022..f7b49108 passed (0 P0 / 0 P1 / 0 P2, 5 P3), and a code review of
-# f7b49108..f684ddbf; both recorded in spec/source-v1.md. The digests below were re-derived with sha256 for the
-# four changed files.
+# f7b49108..f684ddbf; both recorded in spec/source-v1.md. The digests were
+# re-derived with sha256 for the four changed files.
+#
+# Pin e35c98f0 (2026-12-23): engine pin moved to tokscale-core
+# e35c98f012ff4ad1ed3b7d73633fb6c45d0a3df6 (the merge of its PR 122): a scan
+# does not open a named pipe with the name of a Kiro session file; how an app
+# reads and writes held-sources.bin. Changed on purpose: the 40-hex pin, the
+# provenance paragraph and two citations in spec/source-v1.md; the lock
+# baseline fixture (tokscale-core source line only); engineSha in
+# default-roots.json and environment-keys.json. A code review of
+# f684ddbf..e35c98f0 is recorded in spec/source-v1.md. The digests below were
+# re-derived with sha256 for the four changed files.
 #
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
@@ -615,7 +625,7 @@ f2c1c9300b27ab7607fad510baf5380b6d4e050e483a422a3046d19b76be8de6  spec/report-ca
 d42f2711c5e7f8d820af9e95691ce0ab926564af95f7e442997dad3d879290cc  spec/security-v1.md
 8bd3a8912d07101bd3be546c9b7b74e7288a1013a7190ea1e76de5e80a313202  spec/state-store-v1.md
 3e97171eda23b646b27ed21a26dffe9cb3a285636a558fc96e9b202076b3eb53  spec/v1.md
-c3a2274381946ea400eaf9e289a805c6e0f4420d732c4961089b21481c532b6d  spec/source-v1.md
+c6b75e353219ef1bf17d3cbf2f9101afc68daa5bc5d0fc1919d552df14949872  spec/source-v1.md
 259310762783dc22d2a7d44f56c4a563ae3a018adfb7362a82775dcb8027aac6  spec/agent-v1.md
 ff21cbcfdd6aedfb68ac1b3cfda056663203f2c7f08fd05a856dc5dbe5e4c25a  src/cache.rs
 8b0add8d4fde2253edebdddd448d381559d63ff630f0e9d2f9faad8d9625567f  src/canonical.rs
@@ -630,7 +640,7 @@ ae49173b3522596aacf7c767ad3ef7959d2333167f18293fd404aadfc3467981  tests/fixtures
 fbafa7ed3a76229676c94fb2709ee1e68ff17f9b139a1cc0ac3944af987fe725  tests/fixtures/v1/report/graph.json
 d323ed6e422d0b2f2d9a53980630c960c7379beeb67ab130b858945b167d3678  tests/fixtures/v1/report/hourly.json
 1b19e6980a40a4c4baf68edec8a219810fbebd33514e4799c18a6e8100e50aed  tests/fixtures/v1/report/models.json
-8ba5d7293e4dabeb38e04fe459c7429b992b0c5a0623b2b0e1096738efd59ca8  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
+5e66bd6387300486175716ea206dd33663f124d278ad7990c63800c9a9661d9d  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
 f8326f22b3df9d37df1ec1eea8dd6b4a160de6022b3a226a35bb618c4345f4e0  tests/fixtures/v1/runtime/storage/state-golden.json
 2c954878055be61bca2aa8ab1800ae44970499df97f36b800c851f90e84b14a7  tests/fixtures/v1/security/consent.json
 a58bdd593173195fa9042f6c0e4065a11d553fcc88d4ae79bfc1a5e31f16692e  tests/fixtures/v1/security/control_mac.hex
@@ -644,7 +654,7 @@ cd289e2421e745c59b5798ffc29fcecb02836444f77e816794d62e6f4a2a688e  tests/fixtures
 94653acee749d3612203b35dc400df8d7c4a93272af47f2cdeb10d2f6e14cb00  tests/fixtures/v1/security/state_transitions.json
 cbd942c4fd168b5d78fbfc469acd06cb62f77c026fcbc256285c6c7d9680fdd1  tests/fixtures/v1/security/uninstall.json
 212a6d74e16ee8b4a5f92414d0894fb9334eb40041ed9cc0b78c5962391cbf77  tests/fixtures/v1/source/codex-duration-timing.jsonl
-a62c53eed2417a918a12887870599d15d835647a38870c6633e91cd74ab4ba3e  tests/fixtures/v1/source/default-roots.json
-ac8234dc7bf97566bfba71cb576fb208d1a16024641d34d529b66e10188c53b0  tests/fixtures/v1/source/environment-keys.json
+b397638e925a2033132b60d3d55587e226c0aa8a07c75646cc95aff5ad2f1891  tests/fixtures/v1/source/default-roots.json
+9c03c070d45438856d92c788048fb243d302ee08adfcf6e622bdd79be278e6cd  tests/fixtures/v1/source/environment-keys.json
 a584f0562d3fbe16d266bc4877754f6a2ba0f945089a6c63065efd3fa945d2be  tests/report_cache_v1.rs
 03725933a8fb9f03cc888d583c146f9341645a7a8a4b1dca672f86d812afbc00  tests/security_contract_v1.rs
