@@ -624,6 +624,14 @@
 # spec/source-v1.md. The digests below were re-derived with sha256 for the
 # four changed files.
 #
+# serde 1.0.230 and serde_json 1.0.157 (2026-12-24): serde 1.0.229 was yanked
+# from crates.io, and serde_json below 1.0.157 can overflow the stack on
+# crafted input when an app enables its `raw_value` feature
+# (RUSTSEC-2026-0650), which the Syrtis apps do and this crate does not. The
+# exact pins here decide the version for them. Changed on purpose: four rows of
+# the lock baseline fixture (serde, serde_core, serde_derive, serde_json). Its
+# digest below was re-derived with sha256.
+#
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
 5aa0a099c95a6f006475fe35d59e4119f0415688a4ae6f04832060a28527c68a  spec/cli-v1.md
@@ -651,7 +659,7 @@ ae49173b3522596aacf7c767ad3ef7959d2333167f18293fd404aadfc3467981  tests/fixtures
 fbafa7ed3a76229676c94fb2709ee1e68ff17f9b139a1cc0ac3944af987fe725  tests/fixtures/v1/report/graph.json
 d323ed6e422d0b2f2d9a53980630c960c7379beeb67ab130b858945b167d3678  tests/fixtures/v1/report/hourly.json
 1b19e6980a40a4c4baf68edec8a219810fbebd33514e4799c18a6e8100e50aed  tests/fixtures/v1/report/models.json
-e82a1c599477161512a60c120e50d8d955f7407810819b62ad337acc2cb4d32b  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
+f1d591fafe62c957e0984587a52c242e5cfcfa7ee29385815114a3c538a447d3  tests/fixtures/v1/runtime/storage/cargo-lock-baseline.json
 f8326f22b3df9d37df1ec1eea8dd6b4a160de6022b3a226a35bb618c4345f4e0  tests/fixtures/v1/runtime/storage/state-golden.json
 2c954878055be61bca2aa8ab1800ae44970499df97f36b800c851f90e84b14a7  tests/fixtures/v1/security/consent.json
 a58bdd593173195fa9042f6c0e4065a11d553fcc88d4ae79bfc1a5e31f16692e  tests/fixtures/v1/security/control_mac.hex
