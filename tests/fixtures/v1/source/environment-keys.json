@@ -1,5 +1,5 @@
 {
-  "engineSha": "6c4f9f221a735c1d7cfa8d07580dd235abe6ada7",
+  "engineSha": "c336ad605f8ecc1bf06fed178cfbf750fccd82b2",
   "keys": [
     {
       "key": "HOME",
@@ -31,15 +31,15 @@
     },
     {
       "key": "TOKSCALE_EXTRA_DIRS",
-      "source": "src/source_context.rs:249"
+      "source": "src/source_context.rs:251"
     },
     {
       "key": "TOKSCALE_HEADLESS_DIR",
-      "source": "src/source_context.rs:244"
+      "source": "src/source_context.rs:246"
     },
     {
       "key": "TOKSCALE_PRICING_CACHE_ONLY",
-      "source": "src/source_context.rs:253"
+      "source": "src/source_context.rs:255"
     },
     {
       "key": "COPILOT_OTEL_FILE_EXPORTER_PATH",
