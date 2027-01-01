@@ -1781,7 +1781,7 @@ dependencies = [
 [[package]]
 name = "tokscale-core"
 version = "3.0.0"
-source = "git+https://github.com/Nanako0129/tokscale-core?rev=3d635f89dbcf9211afe3f07554f103b30ab437f1#3d635f89dbcf9211afe3f07554f103b30ab437f1"
+source = "git+https://github.com/Nanako0129/tokscale-core?rev=6158b341d36066f0b123afc0f654c2d98792822b#6158b341d36066f0b123afc0f654c2d98792822b"
 dependencies = [
  "bincode",
  "chrono",
