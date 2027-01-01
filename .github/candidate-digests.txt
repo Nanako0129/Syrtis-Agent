@@ -688,6 +688,10 @@
 # recorded in spec/source-v1.md. The digests below were re-derived with sha256
 # for the four changed files.
 #
+# Correction (2027-01-01): spec/source-v1.md named ZCode among the clients whose
+# records sum several requests. It is Mux. Only that word and the digest of that
+# file changed.
+#
 510d1b9231917e9cb60b96c3f270151f79bed770b969e651884dcfe866d9854a  spec/cache-store-v1.md
 7e97f592f5c35d452e23e196507959a6c88ab50ce7b813761c4cd159bb702317  spec/install-v1.md
 5aa0a099c95a6f006475fe35d59e4119f0415688a4ae6f04832060a28527c68a  spec/cli-v1.md
@@ -700,7 +704,7 @@ f2c1c9300b27ab7607fad510baf5380b6d4e050e483a422a3046d19b76be8de6  spec/report-ca
 d42f2711c5e7f8d820af9e95691ce0ab926564af95f7e442997dad3d879290cc  spec/security-v1.md
 8bd3a8912d07101bd3be546c9b7b74e7288a1013a7190ea1e76de5e80a313202  spec/state-store-v1.md
 3e97171eda23b646b27ed21a26dffe9cb3a285636a558fc96e9b202076b3eb53  spec/v1.md
-6f0d36dd5d88069b4760f65b4b19cea96ac5cb74f85b286b75bc8089eb1f6642  spec/source-v1.md
+7f4c423a7008c049009dda4388359bb432d589d52eb4bc4dfe0457b15e42c966  spec/source-v1.md
 259310762783dc22d2a7d44f56c4a563ae3a018adfb7362a82775dcb8027aac6  spec/agent-v1.md
 ff21cbcfdd6aedfb68ac1b3cfda056663203f2c7f08fd05a856dc5dbe5e4c25a  src/cache.rs
 8b0add8d4fde2253edebdddd448d381559d63ff630f0e9d2f9faad8d9625567f  src/canonical.rs
