@@ -354,7 +354,7 @@
     }
   ],
   "derivedFrom": "tokscale-core CLIENTS (src/clients.rs) and the hard-coded extra roots of scan_all_clients_resolved_inner (src/scanner.rs:1756-2218) and its helpers; remote contexts resolve env-var roots to home/<fallbackRelative> (src/source_context.rs:1215); a remote scan admits roots below home, config dir, data dir, the XDG data root, the source cache and the settings paths (admits_scan_root, src/source_context.rs:775-804)",
-  "engineSha": "6158b341d36066f0b123afc0f654c2d98792822b",
+  "engineSha": "d7e181f83e164e198a55d3587624ee50ba3a664f",
   "extraRoots": [
     {
       "base": "home",
