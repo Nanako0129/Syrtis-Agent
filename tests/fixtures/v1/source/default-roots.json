@@ -2,7 +2,7 @@
   "bases": {
     "codexRoot": "home/.codex (CODEX_HOME fallback)",
     "configDir": "the owner's config dir",
-    "dataDir": "the XDG data root: the owner's data dir, or the separate XDG data root when the agent is given one (XDG_DATA_HOME substitute, src/source_context.rs:485,535); XdgData clients resolve below it (src/source_context.rs:851)",
+    "dataDir": "the XDG data root: the owner's data dir, or the separate XDG data root when the agent is given one (XDG_DATA_HOME substitute, src/source_context.rs:485,535); XdgData clients resolve below it (src/source_context.rs:858)",
     "grokRoot": "home/.grok (GROK_HOME fallback)",
     "hermesRoot": "home/.hermes (HERMES_HOME fallback)",
     "home": "the owner's home"
@@ -353,8 +353,8 @@
       "var": null
     }
   ],
-  "derivedFrom": "tokscale-core CLIENTS (src/clients.rs) and the hard-coded extra roots of scan_all_clients_resolved_inner (src/scanner.rs:1756-2217) and its helpers; remote contexts resolve env-var roots to home/<fallbackRelative> (src/source_context.rs:1208); a remote scan admits roots below home, config dir, data dir, the XDG data root, the source cache and the settings paths (admits_scan_root, src/source_context.rs:768-797)",
-  "engineSha": "c336ad605f8ecc1bf06fed178cfbf750fccd82b2",
+  "derivedFrom": "tokscale-core CLIENTS (src/clients.rs) and the hard-coded extra roots of scan_all_clients_resolved_inner (src/scanner.rs:1756-2217) and its helpers; remote contexts resolve env-var roots to home/<fallbackRelative> (src/source_context.rs:1215); a remote scan admits roots below home, config dir, data dir, the XDG data root, the source cache and the settings paths (admits_scan_root, src/source_context.rs:775-804)",
+  "engineSha": "3d635f89dbcf9211afe3f07554f103b30ab437f1",
   "extraRoots": [
     {
       "base": "home",
